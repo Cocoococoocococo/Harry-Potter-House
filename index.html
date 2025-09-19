@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Harry Potter House Quiz</title>
+  <style>
+    body { font-family: 'Georgia', serif; background:#0d0d0d; color:#f5f5f5; text-align:center; padding:20px; }
+    .slide { display:none; border:3px solid #fff; border-radius:15px; padding:30px; margin:20px auto; max-width:700px; background:rgba(0,0,0,0.7); box-shadow:0 0 20px gold; background-size:cover; background-position:center; }
+    .active { display:block; animation: fadeIn 1s ease-in; }
+    button { padding:12px 25px; margin-top:20px; cursor:pointer; border:none; border-radius:8px; background:linear-gradient(45deg,#444,#666); color:white; font-size:16px; }
+    button:hover { background:linear-gradient(45deg,#666,#888); }
+    .result { font-size:26px; margin-top:30px; font-weight:bold; text-shadow:0 0 10px gold; }
+    .intro { display:flex; flex-direction:column; align-items:center; justify-content:center; height:80vh; }
+    .intro h1 { font-size:42px; margin-bottom:20px; text-shadow:0 0 15px gold; }
+    .intro img { max-width:300px; margin-bottom:20px; }
+    @keyframes fadeIn { from {opacity:0;} to {opacity:1;} }
+  </style>
+</head>
+<body>
+  <div id="intro" class="intro active">
+    <h1>Welcome to the Hogwarts Sorting Quiz!</h1>
+    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Hogwartscrest.png/600px-Hogwartscrest.png" alt="Hogwarts Crest">
+    <button onclick="startQuiz()">Start Quiz</button>
+  </div>
+
+  <form id="quizForm" style="display:none;">
+    <div class="slide" style="background-image:url('https://media.tenor.com/bx0o1GtIsv8AAAAC/sorting-hat-harry-potter.gif');">
+      <h2>Question 1</h2>
+      <p>What quality do you value most?</p>
+      <input type="radio" name="q1" value="gryffindor"> Courage<br>
+      <input type="radio" name="q1" value="ravenclaw"> Intelligence<br>
+      <input type="radio" name="q1" value="hufflepuff"> Loyalty<br>
+      <input type="radio" name="q1" value="slytherin"> Ambition<br>
+      <button type="button" onclick="nextSlide()">Next</button>
+    </div>
+
+    <div class="slide" style="background-image:url('https://i.pinimg.com/originals/38/91/d8/3891d864e9b12eb2e1b21ab9dbea2db0.gif');">
+      <h2>Question 2</h2>
+      <p>Which animal do you like best?</p>
+      <input type="radio" name="q2" value="gryffindor"> Lion<br>
+      <input type="radio" name="q2" value="ravenclaw"> Eagle<br>
+      <input type="radio" name="q2" value="hufflepuff"> Badger<br>
+      <input type="radio" name="q2" value="slytherin"> Snake<br>
+      <button type="button" onclick="nextSlide()">Next</button>
+    </div>
+
+    <div class="slide" style="background-image:url('https://64.media.tumblr.com/7e86b9f5c2f6b61f04f5d3b60c4298a6/tumblr_inline_p8m4x8w0ED1qhy6fn_500.gif');">
+      <h2>Question 3</h2>
+      <p>What is your favorite subject?</p>
+      <input type="radio" name="q3" value="gryffindor"> Defense Against the Dark Arts<br>
+      <input type="radio" name="q3" value="ravenclaw"> Charms<br>
+      <input type="radio" name="q3" value="hufflepuff"> Herbology<br>
+      <input type="radio" name="q3" value="slytherin"> Potions<br>
+      <button type="button" onclick="nextSlide()">Next</button>
+    </div>
+
+    <div class="slide" style="background-image:url('https://media.tenor.com/6oQU4uxsAB0AAAAC/harry-potter-house-banners.gif');">
+      <h2>Question 4</h2>
+      <p>Pick a color:</p>
+      <input type="radio" name="q4" value="gryffindor"> Red<br>
+      <input type="radio" name="q4" value="ravenclaw"> Blue<br>
+      <input type="radio" name="q4" value="hufflepuff"> Yellow<br>
+      <input type="radio" name="q4" value="slytherin"> Green<br>
+      <button type="button" onclick="nextSlide()">Next</button>
+    </div>
+
+    <div class="slide" style="background-image:url('https://media.tenor.com/psVyd4InENsAAAAC/great-hall-harry-potter.gif');">
+      <h2>Question 5</h2>
+      <p>Your friends describe you as...</p>
+      <input type="radio" name="q5" value="gryffindor"> Brave<br>
+      <input type="radio" name="q5" value="ravenclaw"> Wise<br>
+      <input type="radio" name="q5" value="hufflepuff"> Kind<br>
+      <input type="radio" name="q5" value="slytherin"> Clever<br>
+      <button type="button" onclick="nextSlide()">Next</button>
+    </div>
+
+    <div class="slide" style="background-image:url('https://media.tenor.com/63bNqXr9dTYAAAAC/harry-potter-boggart.gif');">
+      <h2>Question 6</h2>
+      <p>What do you fear the most?</p>
+      <input type="radio" name="q6" value="gryffindor"> Cowardice<br>
+      <input type="radio" name="q6" value="ravenclaw"> Ignorance<br>
+      <input type="radio" name="q6" value="hufflepuff"> Betrayal<br>
+      <input type="radio" name="q6" value="slytherin"> Weakness<br>
+      <button type="button" onclick="nextSlide()">Next</button>
+    </div>
+
+    <div class="slide" style="background-image:url('https://media.tenor.com/KH2W1n7GplcAAAAC/harry-potter-hogwarts.gif');">
+      <h2>Question 7</h2>
+      <p>Which place would you rather explore?</p>
+      <input type="radio" name="q7" value="gryffindor"> Forbidden Forest<br>
+      <input type="radio" name="q7" value="ravenclaw"> Library<br>
+      <input type="radio" name="q7" value="hufflepuff"> Garden<br>
+      <input type="radio" name="q7" value="slytherin"> Dungeon<br>
+      <button type="button" onclick="nextSlide()">Next</button>
+    </div>
+
+    <div class="slide" style="background-image:url('https://media.tenor.com/b9aykGk0O38AAAAC/harry-potter-horcrux.gif');">
+      <h2>Question 8</h2>
+      <p>Pick a magical object:</p>
+      <input type="radio" name="q8" value="gryffindor"> Sword of Gryffindor<br>
+      <input type="radio" name="q8" value="ravenclaw"> Diadem<br>
+      <input type="radio" name="q8" value="hufflepuff"> Cup<br>
+      <input type="radio" name="q8" value="slytherin"> Locket<br>
+      <button type="button" onclick="nextSlide()">Next</button>
+    </div>
+
+    <div class="slide" style="background-image:url('https://media.tenor.com/7gGq6l0XoR0AAAAC/harry-potter-scroll.gif');">
+      <h2>Question 9</h2>
+      <p>What motivates you the most?</p>
+      <input type="radio" name="q9" value="gryffindor"> Justice<br>
+      <input type="radio" name="q9" value="ravenclaw"> Knowledge<br>
+      <input type="radio" name="q9" value="hufflepuff"> Friendship<br>
+      <input type="radio" name="q9" value="slytherin"> Power<br>
+      <button type="button" onclick="nextSlide()">Next</button>
+    </div>
+
+    <div class="slide" style="background-image:url('https://media.tenor.com/bx0o1GtIsv8AAAAC/sorting-hat-harry-potter.gif');">
+      <h2>Question 10</h2>
+      <p>Choose a motto:</p>
+      <input type="radio" name="q10" value="gryffindor"> "Fortune favors the bold"<br>
+      <input type="radio" name="q10" value="ravenclaw"> "Knowledge is power"<br>
+      <input type="radio" name="q10" value="hufflepuff"> "Do what is right"<br>
+      <input type="radio" name="q10" value="slytherin"> "Greatness at any cost"<br>
+      <button type="button" onclick="getResult()">See My House</button>
+    </div>
+  </form>
+
+  <div id="result" class="result"></div>
+  <button id="restartBtn" style="display:none;" onclick="restartQuiz()">Play Again</button>
+
+  <script>
+    let currentSlide = 0;
+    const slides = document.querySelectorAll('.slide');
+
+    function startQuiz(){
+      document.getElementById("intro").style.display = "none";
+      document.getElementById("quizForm").style.display = "block";
+      slides[0].classList.add('active');
+    }
+
+    function nextSlide() {
+      if (currentSlide < slides.length - 1) {
+        slides[currentSlide].classList.remove('active');
+        currentSlide++;
+        slides[currentSlide].classList.add('active');
+      }
+    }
+
+    function getResult() {
+      let answers = document.querySelectorAll('input[type=radio]:checked');
+      let scores = { gryffindor:0, ravenclaw:0, hufflepuff:0, slytherin:0 };
+      answers.forEach(ans => scores[ans.value]++);
+
+      let house = Object.keys(scores).reduce((a,b) => scores[a] > scores[b] ? a : b);
+
+      document.getElementById("quizForm").style.display = "none";
+      document.getElementById("result").innerHTML = "You belong to <span style='color:gold'>" + house.toUpperCase() + "</span>!";
+      document.getElementById("restartBtn").style.display = "inline-block";
+    }
+
+    function restartQuiz(){
+      currentSlide = 0;
+      document.getElementById("result").innerHTML = "";
+      document.getElementById("restartBtn").style.display = "none";
+      document.getElementById("quizForm").reset();
+      slides.forEach(slide => slide.classList.remove('active'));
+      document.getElementById("quizForm").style.display = "none";
+      document.getElementById("intro").style.display = "flex";
+    }
+  </script>
+</body>
+</html>
